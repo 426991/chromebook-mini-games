@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101624">
+  <meta name="description" content="A tiny, ad-free arcade with original games that run right in your browser.">
+  <title>Little Arcade — tiny games, big fun</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="game.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#home" aria-label="Little Arcade home"><span class="brand-mark" aria-hidden="true">✦</span> little arcade</a>
+    <span class="top-note"><span class="live-dot" aria-hidden="true"></span> No ads. No downloads. Just games.</span>
+  </header>
+  <main class="layout" id="home">
+    <aside class="sidebar" aria-label="Game menu">
+      <p class="eyebrow">YOUR ARCADE</p>
+      <h1>Pick a game<br>and have fun.</h1>
+      <p class="intro">Four quick games, made to play right here.</p>
+      <nav class="game-list" id="game-list" aria-label="Choose a game">
+        <button class="game-choice selected" data-game="snake"><span class="choice-icon">🐍</span><span><b>Snake</b><small>Eat dots, grow longer</small></span><span class="choice-arrow">›</span></button>
+        <button class="game-choice" data-game="2048"><span class="choice-icon">🔢</span><span><b>2048</b><small>Join matching numbers</small></span><span class="choice-arrow">›</span></button>
+        <button class="game-choice" data-game="memory"><span class="choice-icon">🧠</span><span><b>Memory match</b><small>Find the matching pairs</small></span><span class="choice-arrow">›</span></button>
+        <button class="game-choice" data-game="reaction"><span class="choice-icon">⚡</span><span><b>Quick click</b><small>Test your reflexes</small></span><span class="choice-arrow">›</span></button>
+      </nav>
+      <div class="sidebar-tip"><span aria-hidden="true">💡</span><p><b>Quick tip</b><br>Use the arrow keys on a keyboard, or tap the on-screen buttons.</p></div>
+      <p class="tiny-note">Works in a modern browser. Ask a grown-up or teacher if a game site is blocked.</p>
+    </aside>
+    <section class="play-area" aria-label="Game area">
+      <div class="game-heading"><div><p class="eyebrow" id="game-category">ARCADE CLASSIC</p><h2 id="game-title">Snake</h2><p class="game-description" id="game-description">Guide your snake to the dots. Don't bump into yourself!</p></div><div class="score-pill" id="score-pill"><span>⭐</span><span id="score-label">SCORE</span><b id="score">0</b></div></div>
+      <div class="game-box" id="game-box" aria-live="polite"></div>
+      <div class="game-footer"><span><span class="keyboard-icon">⌨</span> <span id="controls-hint">Arrow keys to move</span></span><span class="footer-dot">•</span><span>Made for little breaks</span></div>
+    </section>
+  </main>
+  <footer class="page-footer">A small collection of original, free-to-play mini-games. No ads or trackers.</footer>
+</body>
+</html>
