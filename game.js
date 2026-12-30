@@ -3,6 +3,7 @@
 const box = document.querySelector('#game-box');
 const score = document.querySelector('#score');
 const scoreLabel = document.querySelector('#score-label');
+const scorePill = document.querySelector('#score-pill');
 const title = document.querySelector('#game-title');
 const description = document.querySelector('#game-description');
 const category = document.querySelector('#game-category');
@@ -27,16 +28,29 @@ function showGame(name) {
     snake: ['ARCADE CLASSIC', 'Snake', "Guide your snake to the dots. Don't bump into yourself!", 'Arrow keys to move'],
     '2048': ['BRAIN GAME', '2048', 'Slide the tiles and join matching numbers to make 2048.', 'Arrow keys or swipe to slide'],
     memory: ['MATCHING GAME', 'Memory match', 'Flip two cards at a time and find all the matching pairs.', 'Tap or click two cards'],
-    reaction: ['SPEED TEST', 'Quick click', 'Wait for green, then click as fast as you can!', 'Tap or click when it turns green']
+    reaction: ['SPEED TEST', 'Quick click', 'Wait for green, then click as fast as you can!', 'Tap or click when it turns green'],
+    browser: ['WEB SEARCH', 'Search the web', 'Type what you want to find, then choose Google or Bing.', 'Enter a search and choose a search button']
   };
   [category.textContent, title.textContent, description.textContent, controlsHint.textContent] = games[name];
+  scorePill.hidden = name === 'browser';
   setScore('0', name === 'memory' ? 'MOVES' : name === 'reaction' ? 'BEST' : 'SCORE');
   if (name === 'snake') cleanUpGame = startSnake();
   if (name === '2048') cleanUpGame = start2048();
   if (name === 'memory') cleanUpGame = startMemory();
   if (name === 'reaction') cleanUpGame = startReaction();
+  if (name === 'browser') cleanUpGame = startBrowser();
 }
 choices.forEach(button => button.addEventListener('click', () => showGame(button.dataset.game)));
+
+function startBrowser() {
+  box.innerHTML = '<div class="browser-search"><div class="browser-card"><span class="browser-icon" aria-hidden="true">🔎</span><h3>What are you curious about?</h3><p class="browser-intro">Pick a search site. Your search opens in a regular new tab.</p><form class="search-form" method="get" target="_blank" rel="noopener noreferrer"><label for="web-query">Type a word or question</label><input id="web-query" name="q" type="search" maxlength="200" autocomplete="off" placeholder="Try: fun space facts" required><div class="search-actions"><button class="primary-btn" type="submit" formaction="https://www.google.com/search">Search Google ↗</button><button class="secondary-btn" type="submit" formaction="https://www.bing.com/search">Search Bing ↗</button></div></form><p class="browser-note">Google and Bing are outside Little Arcade. They may show ads, and school rules and website blocks still apply.</p></div></div>';
+  const form = box.querySelector('.search-form');
+  form.addEventListener('submit', event => {
+    if (!form.reportValidity()) event.preventDefault();
+  });
+  box.querySelector('#web-query').focus();
+  return () => {};
+}
 
 function startSnake() {
   box.innerHTML = '<div class="snake-wrap"><canvas class="snake-canvas" width="400" height="400" aria-label="Snake game board"></canvas><div class="game-actions"><button class="primary-btn" data-restart>Start game</button></div><div class="dpad" aria-label="Snake direction controls"><button data-dir="up" aria-label="Up">↑</button><button data-dir="left" aria-label="Left">←</button><button data-dir="down" aria-label="Down">↓</button><button data-dir="right" aria-label="Right">→</button></div></div>';

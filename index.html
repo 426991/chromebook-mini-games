@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#101624">
-  <meta name="description" content="A tiny, ad-free arcade with original games that run right in your browser.">
+  <meta name="description" content="A small ad-free arcade with original games and optional Google or Bing web searches.">
   <title>Little Arcade — tiny games, big fun</title>
   <link rel="stylesheet" href="style.css">
   <script src="game.js" defer></script>
@@ -12,18 +12,19 @@
 <body>
   <header class="topbar">
     <a class="brand" href="#home" aria-label="Little Arcade home"><span class="brand-mark" aria-hidden="true">✦</span> little arcade</a>
-    <span class="top-note"><span class="live-dot" aria-hidden="true"></span> No ads. No downloads. Just games.</span>
+    <span class="top-note"><span class="live-dot" aria-hidden="true"></span> Games have no ads. Search opens in a new tab.</span>
   </header>
   <main class="layout" id="home">
-    <aside class="sidebar" aria-label="Game menu">
+    <aside class="sidebar" aria-label="Arcade menu">
       <p class="eyebrow">YOUR ARCADE</p>
-      <h1>Pick a game<br>and have fun.</h1>
-      <p class="intro">Four quick games, made to play right here.</p>
-      <nav class="game-list" id="game-list" aria-label="Choose a game">
+      <h1>Pick a game<br>or search.</h1>
+      <p class="intro">Four quick games, plus web search.</p>
+      <nav class="game-list" id="game-list" aria-label="Choose a game or search">
         <button class="game-choice selected" data-game="snake"><span class="choice-icon">🐍</span><span><b>Snake</b><small>Eat dots, grow longer</small></span><span class="choice-arrow">›</span></button>
         <button class="game-choice" data-game="2048"><span class="choice-icon">🔢</span><span><b>2048</b><small>Join matching numbers</small></span><span class="choice-arrow">›</span></button>
         <button class="game-choice" data-game="memory"><span class="choice-icon">🧠</span><span><b>Memory match</b><small>Find the matching pairs</small></span><span class="choice-arrow">›</span></button>
         <button class="game-choice" data-game="reaction"><span class="choice-icon">⚡</span><span><b>Quick click</b><small>Test your reflexes</small></span><span class="choice-arrow">›</span></button>
+        <button class="game-choice web-choice" data-game="browser"><span class="choice-icon">🔎</span><span><b>Web search</b><small>Search with Google or Bing</small></span><span class="choice-arrow">›</span></button>
       </nav>
       <div class="sidebar-tip"><span aria-hidden="true">💡</span><p><b>Quick tip</b><br>Use the arrow keys on a keyboard, or tap the on-screen buttons.</p></div>
       <p class="tiny-note">Works in a modern browser. Ask a grown-up or teacher if a game site is blocked.</p>
@@ -34,6 +35,6 @@
       <div class="game-footer"><span><span class="keyboard-icon">⌨</span> <span id="controls-hint">Arrow keys to move</span></span><span class="footer-dot">•</span><span>Made for little breaks</span></div>
     </section>
   </main>
-  <footer class="page-footer">A small collection of original, free-to-play mini-games. No ads or trackers.</footer>
+  <footer class="page-footer">The games have no ads or trackers. Google and Bing are separate websites and may show ads.</footer>
 </body>
 </html>
