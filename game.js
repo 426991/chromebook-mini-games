@@ -61,7 +61,8 @@ function startSnake() {
     direction = nextDirection;
     const head = { x: snake[0].x + direction.x, y: snake[0].y + direction.y };
     const eating = head.x === food.x && head.y === food.y;
-    if (head.x < 0 || head.x >= cells || head.y < 0 || head.y >= cells || snake.slice(0, eating ? undefined : -1).some(part => part.x === head.x && part.y === head.y)) { endGame(); return; }
+    const bodyToCheck = eating ? snake : snake.slice(0, -1);
+    if (head.x < 0 || head.x >= cells || head.y < 0 || head.y >= cells || bodyToCheck.some(part => part.x === head.x && part.y === head.y)) { endGame(); return; }
     snake.unshift(head);
     if (eating) { points++; setScore(points); placeFood(); } else snake.pop();
     draw();
@@ -117,7 +118,7 @@ function start2048() {
 
 function startMemory() {
   const icons = ['🍓', '🚀', '🐸', '🌈', '🍉', '⭐'];
-  let cards = [...icons, ...icons].sort(() => Math.random() - .5), first = null, locked = false, moves = 0, pairs = 0;
+  let cards = [...icons, ...icons].sort(() => Math.random() - .5), first = null, locked = false, moves = 0, pairs = 0, mismatchTimeout = null;
   box.innerHTML = '<div class="memory-wrap"><div class="memory-meta"><span data-moves>Moves: 0</span><span data-pairs>Pairs: 0 / 6</span></div><div class="memory-grid"></div><div class="game-actions"><button class="secondary-btn" data-shuffle>Shuffle cards</button></div></div>';
   const grid = box.querySelector('.memory-grid');
   function draw() {
@@ -131,28 +132,28 @@ function startMemory() {
     if (first === null) first = index;
     else {
       moves++; const second = index; locked = true;
-      if (cards[first] === cards[second]) { cards[first + 12] = cards[second + 12] = 'matched'; pairs++; first = null; locked = false; draw(); }
-      else { draw(); setTimeout(() => { cards[first + 12] = cards[second + 12] = undefined; first = null; locked = false; draw(); }, 700); }
+      if (cards[first] === cards[second]) { cards[first + 12] = cards[second + 12] = 'matched'; pairs++; first = null; locked = false; }
+      else mismatchTimeout = setTimeout(() => { cards[first + 12] = cards[second + 12] = undefined; first = null; locked = false; mismatchTimeout = null; draw(); }, 700);
     }
     draw();
   }
-  box.querySelector('[data-shuffle]').addEventListener('click', () => { cards = [...icons, ...icons].sort(() => Math.random() - .5); cards.length = 12; first = null; locked = false; moves = 0; pairs = 0; draw(); });
+  box.querySelector('[data-shuffle]').addEventListener('click', () => { clearTimeout(mismatchTimeout); mismatchTimeout = null; cards = [...icons, ...icons].sort(() => Math.random() - .5); cards.length = 12; first = null; locked = false; moves = 0; pairs = 0; draw(); });
   cards.length = 12; draw();
-  return () => {};
+  return () => { clearTimeout(mismatchTimeout); };
 }
 
 function startReaction() {
   box.innerHTML = '<div class="reaction-wrap"><button class="reaction-pad" data-pad>Tap here to begin</button><button class="secondary-btn" data-reset>Try again</button><p class="reaction-best" data-result>Ready when you are!</p></div>';
   const pad = box.querySelector('[data-pad]'), result = box.querySelector('[data-result]');
-  let timer = null, timeout = null, startedAt = 0, best = null, state = 'idle';
-  function reset() { clearTimeout(timeout); clearInterval(timer); state = 'waiting'; pad.className = 'reaction-pad waiting'; pad.textContent = 'Wait for green…'; result.textContent = 'Keep your finger ready!'; timeout = setTimeout(() => { if (state !== 'waiting') return; state = 'ready'; startedAt = performance.now(); pad.className = 'reaction-pad ready'; pad.textContent = 'CLICK NOW!'; }, 1000 + Math.random() * 2500); }
+  let timeout = null, startedAt = 0, best = null, state = 'idle';
+  function reset() { clearTimeout(timeout); state = 'waiting'; pad.className = 'reaction-pad waiting'; pad.textContent = 'Wait for green…'; result.textContent = 'Keep your finger ready!'; timeout = setTimeout(() => { if (state !== 'waiting') return; state = 'ready'; startedAt = performance.now(); pad.className = 'reaction-pad ready'; pad.textContent = 'CLICK NOW!'; }, 1000 + Math.random() * 2500); }
   pad.addEventListener('click', () => {
     if (state === 'idle' || state === 'done') { reset(); return; }
     if (state === 'waiting') { clearTimeout(timeout); state = 'done'; pad.className = 'reaction-pad result'; pad.textContent = 'Too soon!'; result.textContent = 'Wait for the green screen, then click.'; return; }
     if (state === 'ready') { const ms = Math.round(performance.now() - startedAt); state = 'done'; pad.className = 'reaction-pad result'; pad.textContent = `${ms} ms — nice!`; result.textContent = best === null || ms < best ? 'New best time!' : `Best: ${best} ms`; best = best === null ? ms : Math.min(best, ms); setScore(best, 'BEST'); }
   });
   box.querySelector('[data-reset]').addEventListener('click', reset);
-  return () => { clearTimeout(timeout); clearInterval(timer); };
+  return () => { clearTimeout(timeout); };
 }
 
 showGame('snake');
