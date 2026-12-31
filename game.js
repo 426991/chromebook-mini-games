@@ -132,27 +132,29 @@ function start2048() {
 
 function startMemory() {
   const icons = ['🍓', '🚀', '🐸', '🌈', '🍉', '⭐'];
-  let cards = [...icons, ...icons].sort(() => Math.random() - .5), first = null, locked = false, moves = 0, pairs = 0, mismatchTimeout = null;
+  let cards = [...icons, ...icons].sort(() => Math.random() - .5);
+  let cardStates = Array(cards.length).fill('hidden');
+  let first = null, locked = false, moves = 0, pairs = 0, mismatchTimeout = null;
   box.innerHTML = '<div class="memory-wrap"><div class="memory-meta"><span data-moves>Moves: 0</span><span data-pairs>Pairs: 0 / 6</span></div><div class="memory-grid"></div><div class="game-actions"><button class="secondary-btn" data-shuffle>Shuffle cards</button></div></div>';
   const grid = box.querySelector('.memory-grid');
   function draw() {
-    grid.innerHTML = cards.map((icon, index) => `<button class="memory-card${cards[index + 12] === 'open' ? ' open' : ''}${cards[index + 12] === 'matched' ? ' matched' : ''}" data-card="${index}" aria-label="${cards[index + 12] ? icon : 'Hidden card'}" ${cards[index + 12] === 'matched' ? 'disabled' : ''}>${cards[index + 12] ? icon : '?'}</button>`).join('');
+    grid.innerHTML = cards.map((icon, index) => `<button class="memory-card${cardStates[index] === 'open' ? ' open' : ''}${cardStates[index] === 'matched' ? ' matched' : ''}" data-card="${index}" aria-label="${cardStates[index] === 'hidden' ? 'Hidden card' : icon}" ${cardStates[index] === 'matched' ? 'disabled' : ''}>${cardStates[index] === 'hidden' ? '?' : icon}</button>`).join('');
     box.querySelector('[data-moves]').textContent = `Moves: ${moves}`; box.querySelector('[data-pairs]').textContent = `Pairs: ${pairs} / 6`; setScore(moves, 'MOVES');
     grid.querySelectorAll('[data-card]').forEach(button => button.addEventListener('click', () => flip(Number(button.dataset.card))));
   }
   function flip(index) {
-    if (locked || cards[index + 12]) return;
-    cards[index + 12] = 'open';
+    if (locked || cardStates[index] !== 'hidden') return;
+    cardStates[index] = 'open';
     if (first === null) first = index;
     else {
       moves++; const second = index; locked = true;
-      if (cards[first] === cards[second]) { cards[first + 12] = cards[second + 12] = 'matched'; pairs++; first = null; locked = false; }
-      else mismatchTimeout = setTimeout(() => { cards[first + 12] = cards[second + 12] = undefined; first = null; locked = false; mismatchTimeout = null; draw(); }, 700);
+      if (cards[first] === cards[second]) { cardStates[first] = cardStates[second] = 'matched'; pairs++; first = null; locked = false; }
+      else mismatchTimeout = setTimeout(() => { cardStates[first] = cardStates[second] = 'hidden'; first = null; locked = false; mismatchTimeout = null; draw(); }, 700);
     }
     draw();
   }
-  box.querySelector('[data-shuffle]').addEventListener('click', () => { clearTimeout(mismatchTimeout); mismatchTimeout = null; cards = [...icons, ...icons].sort(() => Math.random() - .5); cards.length = 12; first = null; locked = false; moves = 0; pairs = 0; draw(); });
-  cards.length = 12; draw();
+  box.querySelector('[data-shuffle]').addEventListener('click', () => { clearTimeout(mismatchTimeout); mismatchTimeout = null; cards = [...icons, ...icons].sort(() => Math.random() - .5); cardStates = Array(cards.length).fill('hidden'); first = null; locked = false; moves = 0; pairs = 0; draw(); });
+  draw();
   return () => { clearTimeout(mismatchTimeout); };
 }
 
